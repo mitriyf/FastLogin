@@ -41,12 +41,12 @@ public class NamespaceKey {
         this.combined = this.namespace + SEPARATOR_CHAR + this.key;
     }
 
-    public String getCombinedName()  {
-        return combined;
-    }
-
     public static String getCombined(String namespace, String key) {
         return new NamespaceKey(namespace, key).combined;
+    }
+
+    public String getCombinedName() {
+        return combined;
     }
 
     public String getNamespace() {

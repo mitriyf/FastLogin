@@ -51,10 +51,10 @@ import java.util.Base64;
 public class ResourceLoader {
 
     public static RSAPrivateKey parsePrivateKey(String keySpec)
-        throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
+            throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
         try (
-            Reader reader = new StringReader(keySpec);
-            PemReader pemReader = new PemReader(reader)
+                Reader reader = new StringReader(keySpec);
+                PemReader pemReader = new PemReader(reader)
         ) {
             PemObject pemObject = pemReader.readPemObject();
             byte[] content = pemObject.getContent();
@@ -66,7 +66,7 @@ public class ResourceLoader {
     }
 
     protected static ClientPublicKey loadClientKey(String path)
-        throws NoSuchAlgorithmException, IOException, InvalidKeySpecException {
+            throws NoSuchAlgorithmException, IOException, InvalidKeySpecException {
         URL keyUrl = Resources.getResource(path);
 
         String lines = Resources.toString(keyUrl, StandardCharsets.US_ASCII);
@@ -81,10 +81,10 @@ public class ResourceLoader {
     }
 
     private static RSAPublicKey parsePublicKey(String keySpec)
-        throws IOException, InvalidKeySpecException, NoSuchAlgorithmException {
+            throws IOException, InvalidKeySpecException, NoSuchAlgorithmException {
         try (
-            Reader reader = new StringReader(keySpec);
-            PemReader pemReader = new PemReader(reader)
+                Reader reader = new StringReader(keySpec);
+                PemReader pemReader = new PemReader(reader)
         ) {
             PemObject pemObject = pemReader.readPemObject();
             byte[] content = pemObject.getContent();

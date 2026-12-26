@@ -46,7 +46,7 @@ impact is significant and since it runs inside the container all files, pids (pi
 checkpoint locations are:
 
 * Direct before loading the plugins
-  * Likely before binding the port to prevent issues
+    * Likely before binding the port to prevent issues
 * After loading the libraries
 
 Nevertheless, the current state requires to run it with root and the Java support is currently still in progress.

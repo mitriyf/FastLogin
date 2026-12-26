@@ -61,7 +61,7 @@ public class ForceLoginTask
     }
 
     public ForceLoginTask(FastLoginCore<ProxiedPlayer, CommandSender, FastLoginBungee> core, ProxiedPlayer player,
-            Server server, BungeeLoginSession session) {
+                          Server server, BungeeLoginSession session) {
         this(core, player, server, session, false);
     }
 

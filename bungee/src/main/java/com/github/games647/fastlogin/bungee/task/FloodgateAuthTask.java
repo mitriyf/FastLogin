@@ -43,7 +43,7 @@ public class FloodgateAuthTask
     private final Server server;
 
     public FloodgateAuthTask(FastLoginCore<ProxiedPlayer, CommandSender, FastLoginBungee> core, ProxiedPlayer player,
-            FloodgatePlayer floodgatePlayer, Server server) {
+                             FloodgatePlayer floodgatePlayer, Server server) {
         super(core, player, floodgatePlayer);
         this.server = server;
     }

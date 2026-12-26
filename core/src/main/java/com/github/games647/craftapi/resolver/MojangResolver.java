@@ -19,12 +19,7 @@ import javax.net.ssl.HttpsURLConnection;
 import java.awt.image.RenderedImage;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.net.HttpURLConnection;
-import java.net.Inet6Address;
-import java.net.InetAddress;
-import java.net.URI;
-import java.net.URL;
-import java.net.URLEncoder;
+import java.net.*;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpRequest.BodyPublishers;
@@ -41,29 +36,27 @@ import java.util.concurrent.TimeUnit;
  */
 public class MojangResolver extends AbstractResolver implements AuthResolver, ProfileResolver {
 
-    static {
-        // A try to fix https://bugs.openjdk.org/browse/JDK-8197807
-        HttpsURLConnection.getDefaultSSLSocketFactory();
-    }
-
     //profile
     private static final String UUID_URL = "https://api.mojang.com/users/profiles/minecraft/";
     private static final String BACKUP_UUID_URL = "https://api.minecraftservices.com/minecraft/profile/lookup/name/";
-    private boolean useBackupUuidUrl;
-
     //skin
     private static final String CHANGE_SKIN_URL = "https://api.mojang.com/user/profile/%s/skin";
     private static final String RESET_SKIN_URL = "https://api.mojang.com/user/profile/%s/skin";
     private static final String SKIN_URL = "https://sessionserver.mojang.com/session/minecraft/profile/%s" +
             "?unsigned=false";
-
     //authentication
     private static final String HAS_JOINED_URL_PROXY_CHECK = "https://sessionserver.mojang.com/session/minecraft/" +
             "hasJoined?username=%s&serverId=%s&ip=%s";
     private static final String HAS_JOINED_URL_RAW = "https://sessionserver.mojang.com/session/minecraft/hasJoined?" +
             "username=%s&serverId=%s";
 
+    static {
+        // A try to fix https://bugs.openjdk.org/browse/JDK-8197807
+        HttpsURLConnection.getDefaultSSLSocketFactory();
+    }
+
     private final RateLimiter profileLimiter;
+    private boolean useBackupUuidUrl;
 
     public MojangResolver(Options options) {
         super(options);
@@ -205,7 +198,7 @@ public class MojangResolver extends AbstractResolver implements AuthResolver, Pr
                 useBackupUuidUrl = true;
                 // extract only the username and query parameters
                 String backupUrl = BACKUP_UUID_URL + req.uri().getPath()
-                    .substring(req.uri().getPath().lastIndexOf('/') + 1);
+                        .substring(req.uri().getPath().lastIndexOf('/') + 1);
                 HttpRequest backupReq = createJSONGet(backupUrl);
                 return findProfile(client, backupReq);
             }

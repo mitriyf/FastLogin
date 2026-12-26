@@ -55,12 +55,7 @@ import java.net.Proxy.Type;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 
@@ -146,7 +141,7 @@ public class FastLoginCore<P extends C, C, T extends PlatformPlugin<C>> {
 
         // Initialize the resolver based on the config parameter
         this.resolver = this.config.getBoolean("useProxyAgnosticResolver", false)
-            ? new ProxyAgnosticMojangResolver(resolverOptions) : new MojangResolver(resolverOptions);
+                ? new ProxyAgnosticMojangResolver(resolverOptions) : new MojangResolver(resolverOptions);
 
         antiBot = createAntiBotService(config.getSection("anti-bot"));
     }
@@ -300,12 +295,12 @@ public class FastLoginCore<P extends C, C, T extends PlatformPlugin<C>> {
         return authPlugin;
     }
 
-    public AntiBotService getAntiBotService() {
-        return antiBot;
-    }
-
     public void setAuthPluginHook(AuthPlugin<P> authPlugin) {
         this.authPlugin = authPlugin;
+    }
+
+    public AntiBotService getAntiBotService() {
+        return antiBot;
     }
 
     public void saveDefaultFile(String fileName) {

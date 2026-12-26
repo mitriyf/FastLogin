@@ -72,12 +72,11 @@ import java.util.concurrent.ConcurrentMap;
         version = PomData.VERSION, authors = {"games647", "https://github.com/games647/FastLogin/graphs/contributors"})
 public class FastLoginVelocity implements PlatformPlugin<CommandSource> {
 
+    private static final String PROXY_ID_FILE = "proxyId.txt";
     private final ProxyServer server;
     private final Path dataDirectory;
     private final Logger logger;
     private final ConcurrentMap<InetSocketAddress, VelocityLoginSession> session = new MapMaker().weakKeys().makeMap();
-    private static final String PROXY_ID_FILE = "proxyId.txt";
-
     private FastLoginCore<Player, CommandSource, FastLoginVelocity> core;
     private AsyncScheduler scheduler;
     private FloodgateService floodgateService;

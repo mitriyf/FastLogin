@@ -41,6 +41,10 @@ public final class CommonUtil {
     private static final char COLOR_CHAR = '&';
     private static final char TRANSLATED_CHAR = '§';
 
+    private CommonUtil() {
+        throw new RuntimeException("No instantiation of utility classes allowed");
+    }
+
     public static <K, V> ConcurrentMap<K, V> buildCache(Duration expireAfterWrite, int maxSize) {
         CacheBuilder<Object, Object> builder = CacheBuilder.newBuilder();
 
@@ -108,9 +112,5 @@ public final class CommonUtil {
         Constructor<JDK14LoggerAdapter> cons = adapterClass.getDeclaredConstructor(java.util.logging.Logger.class);
         cons.setAccessible(true);
         return cons.newInstance(parent);
-    }
-
-    private CommonUtil() {
-        throw new RuntimeException("No instantiation of utility classes allowed");
     }
 }

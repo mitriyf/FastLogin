@@ -46,9 +46,10 @@ public class ProxyAgnosticMojangResolver extends MojangResolver {
     public ProxyAgnosticMojangResolver(Options options) {
         super(options);
     }
+
     @Override
     public Optional<Verification> hasJoined(String username, String serverHash, InetAddress hostIp)
-        throws IOException {
+            throws IOException {
         return super.hasJoined(username, serverHash, null);
     }
 }

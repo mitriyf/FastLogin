@@ -1,10 +1,6 @@
 package com.github.games647.craftapi.model.skin;
 
-import java.security.InvalidKeyException;
-import java.security.NoSuchAlgorithmException;
-import java.security.PublicKey;
-import java.security.Signature;
-import java.security.SignatureException;
+import java.security.*;
 import java.util.Base64;
 import java.util.Objects;
 

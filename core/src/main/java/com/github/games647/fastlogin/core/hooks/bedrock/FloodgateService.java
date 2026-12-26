@@ -84,7 +84,7 @@ public class FloodgateService extends BedrockService<FloodgatePlayer> {
         boolean isLinked = floodgatePlayer.getLinkedPlayer() != null;
 
         if ("false".equals(allowConflict)
-            || "linked".equals(allowConflict) && !isLinked) {
+                || "linked".equals(allowConflict) && !isLinked) {
             super.checkNameConflict(username, source);
         } else {
             core.getPlugin().getLog().info("Skipping name conflict checking for player {}", username);

@@ -18,16 +18,6 @@ public class UUIDAdapter extends TypeAdapter<UUID> {
 
     private static final String OFFLINE_PREFIX = "OfflinePlayer:";
 
-    @Override
-    public void write(JsonWriter out, UUID value) throws IOException {
-        out.value(toMojangId(value));
-    }
-
-    @Override
-    public UUID read(JsonReader in) throws IOException {
-        return parseId(in.nextString());
-    }
-
     /**
      * Converts a Mojang UUID (UUID without dashes) into a Java representation of the UUID.
      * @param withoutDashes uuid without dashes
@@ -75,5 +65,15 @@ public class UUIDAdapter extends TypeAdapter<UUID> {
     public static UUID generateOfflineId(String playerName) {
         Objects.requireNonNull(playerName);
         return UUID.nameUUIDFromBytes((OFFLINE_PREFIX + playerName).getBytes(StandardCharsets.UTF_8));
+    }
+
+    @Override
+    public void write(JsonWriter out, UUID value) throws IOException {
+        out.value(toMojangId(value));
+    }
+
+    @Override
+    public UUID read(JsonReader in) throws IOException {
+        return parseId(in.nextString());
     }
 }

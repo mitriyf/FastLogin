@@ -42,7 +42,7 @@ class ConnectListenerTest {
     void testUUIDSetter() throws Throwable {
         BungeeCord proxyMock = mock(BungeeCord.class);
         BungeeCord.setInstance(proxyMock);
-        
+
         Configuration configMock = mock(Configuration.class);
         Field configField = proxyMock.getClass().getField("config");
         configField.setAccessible(true);

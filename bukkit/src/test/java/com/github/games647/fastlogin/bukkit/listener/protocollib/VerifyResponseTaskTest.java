@@ -56,8 +56,8 @@ class VerifyResponseTaskTest {
             reflectionMock.when(MinecraftReflection::getEnumProtocolClass).thenReturn(Object.class);
 
             registryMock.when(() -> PacketRegistry.tryGetPacketClass(any())).thenReturn(Optional.empty());
-            
-            
+
+
             Class<?> injectorClass = Class.forName(NETTY_INJECTOR_CLASS);
             FieldAccessor accessor = Accessors.getFieldAccessorOrNull(injectorClass, "networkManager", Object.class);
             assertNotNull(accessor.getField());

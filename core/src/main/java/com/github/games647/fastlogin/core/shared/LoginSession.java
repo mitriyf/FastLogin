@@ -35,10 +35,9 @@ public abstract class LoginSession {
     private final StoredProfile profile;
 
     private final String requestUsername;
+    protected boolean registered;
     private String username;
     private UUID uuid;
-
-    protected boolean registered;
 
     public LoginSession(String requestUsername, boolean registered, StoredProfile profile) {
         this.requestUsername = requestUsername;

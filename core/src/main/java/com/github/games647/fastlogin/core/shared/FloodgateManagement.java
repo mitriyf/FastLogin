@@ -42,14 +42,12 @@ public abstract class FloodgateManagement<P extends C, C, L extends LoginSession
 
     protected final FastLoginCore<P, C, T> core;
     protected final P player;
-    private final FloodgatePlayer floodgatePlayer;
-    private final String username;
-
     //config.yml values that might be accessed by multiple methods
     protected final String autoLoginFloodgate;
     protected final String autoRegisterFloodgate;
     protected final String allowNameConflict;
-
+    private final FloodgatePlayer floodgatePlayer;
+    private final String username;
     //variables initialized through run() and accesses by subclass
     protected boolean isRegistered;
     protected StoredProfile profile;
@@ -163,7 +161,7 @@ public abstract class FloodgateManagement<P extends C, C, L extends LoginSession
         // database
         // ex. we stored a LINKED account, but the current connection is not linked
         if ((profile.getFloodgate() == FloodgateState.LINKED && !isLinked)
-            || (profile.getFloodgate() == FloodgateState.TRUE && isLinked)) {
+                || (profile.getFloodgate() == FloodgateState.TRUE && isLinked)) {
             return;
         }
 
@@ -209,8 +207,11 @@ public abstract class FloodgateManagement<P extends C, C, L extends LoginSession
     }
 
     protected abstract void startLogin();
+
     protected abstract String getName(P player);
+
     protected abstract UUID getUUID(P player);
+
     protected abstract InetSocketAddress getAddress(P player);
 
 }

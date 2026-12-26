@@ -53,10 +53,6 @@ public enum FloodgateState {
         this.value = value;
     }
 
-    public int getValue() {
-        return value;
-    }
-
     /**
      * Convert a number to FloodgateState
      * <ol start="0">
@@ -82,5 +78,9 @@ public enum FloodgateState {
             default:
                 return null;
         }
+    }
+
+    public int getValue() {
+        return value;
     }
 }

@@ -60,9 +60,9 @@ public class BungeeLoginSession extends LoginSession {
     @Override
     public synchronized String toString() {
         return this.getClass().getSimpleName() + '{'
-            + "alreadySaved=" + alreadySaved
-            + ", alreadyLogged=" + alreadyLogged
-            + ", registered=" + registered
-            + "} " + super.toString();
+                + "alreadySaved=" + alreadySaved
+                + ", alreadyLogged=" + alreadyLogged
+                + ", registered=" + registered
+                + "} " + super.toString();
     }
 }

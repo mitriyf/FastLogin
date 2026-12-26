@@ -3,11 +3,7 @@ package com.github.games647.craftapi.model.skin;
 import com.github.games647.craftapi.model.skin.Texture.Type;
 
 import java.time.Instant;
-import java.util.EnumMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 public class Skin {
 

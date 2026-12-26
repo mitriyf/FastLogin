@@ -9,11 +9,11 @@ version: ${project.version}-${git.commit.id.abbrev}
 author: games647, https://github.com/games647/FastLogin/graphs/contributors
 
 softDepends:
-    # BungeeCord auth plugins
-    - BungeeAuth
-    # Bedrock Player Bridge
-    - Geyser-BungeeCord
-    - floodgate
+  # BungeeCord auth plugins
+  - BungeeAuth
+  # Bedrock Player Bridge
+  - Geyser-BungeeCord
+  - floodgate
 
 description: |
-    ${project.description}
+  ${project.description}

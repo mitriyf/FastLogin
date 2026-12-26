@@ -68,11 +68,10 @@ import java.util.UUID;
  */
 public class ConnectListener implements Listener {
 
-    private static final String UUID_FIELD_NAME = "uniqueId";
     protected static final MethodHandle UNIQUE_ID_SETTER;
-
-    private static final String REWRITE_ID_NAME = "rewriteId";
     protected static final MethodHandle REWRITE_ID_SETTER;
+    private static final String UUID_FIELD_NAME = "uniqueId";
+    private static final String REWRITE_ID_NAME = "rewriteId";
 
     static {
         MethodHandle uniqueIdHandle = null;
@@ -103,13 +102,6 @@ public class ConnectListener implements Listener {
         REWRITE_ID_SETTER = rewriterHandle;
     }
 
-    private static MethodHandle getHandlerSetter(Lookup lookup, String fieldName)
-            throws NoSuchFieldException, IllegalAccessException {
-        Field uuidField = InitialHandler.class.getDeclaredField(fieldName);
-        uuidField.setAccessible(true);
-        return lookup.unreflectSetter(uuidField);
-    }
-
     private final FastLoginBungee plugin;
     private final AntiBotService antiBotService;
     private final Property[] emptyProperties = {};
@@ -117,6 +109,13 @@ public class ConnectListener implements Listener {
     public ConnectListener(FastLoginBungee plugin, AntiBotService antiBotService) {
         this.plugin = plugin;
         this.antiBotService = antiBotService;
+    }
+
+    private static MethodHandle getHandlerSetter(Lookup lookup, String fieldName)
+            throws NoSuchFieldException, IllegalAccessException {
+        Field uuidField = InitialHandler.class.getDeclaredField(fieldName);
+        uuidField.setAccessible(true);
+        return lookup.unreflectSetter(uuidField);
     }
 
     @EventHandler

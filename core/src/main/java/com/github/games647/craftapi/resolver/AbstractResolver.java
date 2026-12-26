@@ -61,6 +61,19 @@ public abstract class AbstractResolver implements Closeable {
         proxyClient = proxyBuilder.build();
     }
 
+    protected static Builder createJSONReq(String url) {
+        return HttpRequest.newBuilder()
+                .timeout(Duration.ofSeconds(5))
+                .uri(URI.create(url))
+                .header("Content-Type", "application/json");
+    }
+
+    protected static HttpRequest createJSONGet(String url) {
+        return createJSONReq(url)
+                .GET()
+                .build();
+    }
+
     /**
      * Decodes the property from a skin request.
      *
@@ -92,19 +105,6 @@ public abstract class AbstractResolver implements Closeable {
 
     protected <T> T readJson(String json, Class<T> classOfT) {
         return gson.fromJson(json, classOfT);
-    }
-
-    protected static Builder createJSONReq(String url) {
-        return HttpRequest.newBuilder()
-                .timeout(Duration.ofSeconds(5))
-                .uri(URI.create(url))
-                .header("Content-Type", "application/json");
-    }
-
-    protected static HttpRequest createJSONGet(String url) {
-        return createJSONReq(url)
-                .GET()
-                .build();
     }
 
     /**

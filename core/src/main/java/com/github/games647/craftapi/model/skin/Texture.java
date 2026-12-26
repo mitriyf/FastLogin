@@ -13,11 +13,9 @@ import java.util.Optional;
 public class Texture {
 
     private static final String URL_PREFIX = "http://textures.minecraft.net/texture/";
-
-    protected transient Type type;
-
     private final URL url;
     private final Map<String, Model> metadata;
+    protected transient Type type;
 
     protected Texture(Type type, String hash, Model skinModel) {
         try {

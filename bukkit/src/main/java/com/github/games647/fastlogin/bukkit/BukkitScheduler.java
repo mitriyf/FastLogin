@@ -25,9 +25,8 @@
  */
 package com.github.games647.fastlogin.bukkit;
 
+import com.github.games647.fastlogin.bukkit.compat.abstraction.FastLoginScheduler;
 import com.github.games647.fastlogin.core.scheduler.AsyncScheduler;
-import org.bukkit.Bukkit;
-import org.bukkit.plugin.Plugin;
 import org.slf4j.Logger;
 
 import java.util.concurrent.Executor;
@@ -36,10 +35,10 @@ public class BukkitScheduler extends AsyncScheduler {
 
     private final Executor syncExecutor;
 
-    public BukkitScheduler(Plugin plugin, Logger logger) {
-        super(logger, command -> Bukkit.getScheduler().runTaskAsynchronously(plugin, command));
+    public BukkitScheduler(FastLoginScheduler scheduler, Logger logger) {
+        super(logger, scheduler::runTaskAsync);
 
-        syncExecutor = task -> Bukkit.getScheduler().runTask(plugin, task);
+        syncExecutor = scheduler::runTask;
     }
 
     public Executor getSyncExecutor() {

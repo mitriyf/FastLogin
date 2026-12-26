@@ -39,7 +39,7 @@ import com.github.games647.fastlogin.core.storage.StoredProfile;
  *
  *     System.out.println("Player: " + session.getUsername() +  " is about to be force logged in");
  * }
- * }
+ *}
  */
 public interface FastLoginAutoLoginEvent extends FastLoginCancellableEvent {
     LoginSession getSession();

@@ -80,6 +80,11 @@ public class SQLiteStorage extends SQLStorage {
         return config;
     }
 
+    private static String replacePathVariables(Path dataFolder, String input) {
+        String pluginFolder = dataFolder.toAbsolutePath().toString();
+        return input.replace("{pluginDir}", pluginFolder);
+    }
+
     @Override
     public StoredProfile loadProfile(String name) {
         lock.lock();
@@ -114,10 +119,5 @@ public class SQLiteStorage extends SQLStorage {
     protected String getCreateTableStmt() {
         // SQLite has a different syntax for auto increment
         return CREATE_TABLE_STMT.replace("AUTO_INCREMENT", "AUTOINCREMENT");
-    }
-
-    private static String replacePathVariables(Path dataFolder, String input) {
-        String pluginFolder = dataFolder.toAbsolutePath().toString();
-        return input.replace("{pluginDir}", pluginFolder);
     }
 }

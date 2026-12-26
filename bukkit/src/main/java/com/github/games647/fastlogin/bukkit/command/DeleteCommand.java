@@ -25,9 +25,7 @@
  */
 package com.github.games647.fastlogin.bukkit.command;
 
-import java.util.ArrayList;
-import java.util.List;
-
+import com.github.games647.fastlogin.bukkit.FastLoginBukkit;
 import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
@@ -35,7 +33,8 @@ import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.command.TabExecutor;
 import org.bukkit.entity.Player;
 
-import com.github.games647.fastlogin.bukkit.FastLoginBukkit;
+import java.util.ArrayList;
+import java.util.List;
 
 public class DeleteCommand implements TabExecutor {
     private final FastLoginBukkit plugin;
@@ -65,10 +64,10 @@ public class DeleteCommand implements TabExecutor {
             return false;
         }
 
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+        plugin.getFastLoginScheduler().runTaskAsync(() -> {
             int count = plugin.getCore().getStorage().deleteProfile(args[0]);
             if (!(sender instanceof ConsoleCommandSender)) {
-                Bukkit.getScheduler().runTask(plugin, () -> {
+                plugin.getFastLoginScheduler().runTask(() -> {
                     if (count == 0) {
                         sender.sendMessage("Error: No profile entries found!");
                     } else {

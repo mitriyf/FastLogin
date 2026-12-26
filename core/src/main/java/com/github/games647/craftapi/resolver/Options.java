@@ -18,16 +18,12 @@ public class Options {
         return executor;
     }
 
+    public void setExecutor(Executor executor) {
+        this.executor = executor;
+    }
+
     public Cache getCache() {
         return cache;
-    }
-
-    public int getMaxNameRequests() {
-        return maxNameRequests;
-    }
-
-    public ProxySelector getProxySelector() {
-        return proxySelector;
     }
 
     /**
@@ -39,15 +35,8 @@ public class Options {
         this.cache = cache;
     }
 
-    /**
-     * @param proxySelector proxy selector that should be used
-     */
-    public void setProxySelector(ProxySelector proxySelector) {
-        this.proxySelector = proxySelector;
-    }
-
-    public void setExecutor(Executor executor) {
-        this.executor = executor;
+    public int getMaxNameRequests() {
+        return maxNameRequests;
     }
 
     /**
@@ -56,5 +45,16 @@ public class Options {
      */
     public void setMaxNameRequests(int maxNameRequests) {
         this.maxNameRequests = Math.max(600, maxNameRequests);
+    }
+
+    public ProxySelector getProxySelector() {
+        return proxySelector;
+    }
+
+    /**
+     * @param proxySelector proxy selector that should be used
+     */
+    public void setProxySelector(ProxySelector proxySelector) {
+        this.proxySelector = proxySelector;
     }
 }

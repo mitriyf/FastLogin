@@ -104,20 +104,20 @@ public class BukkitLoginSession extends LoginSession {
     }
 
     /**
-     * Sets whether the player has a premium (paid account) account and valid session
-     *
-     * @param verified whether the player has valid session
-     */
-    public synchronized void setVerifiedPremium(boolean verified) {
-        this.verified = verified;
-    }
-
-    /**
      * Get whether the player has a premium (paid account) account and valid session
      *
      * @return whether the player has a valid session
      */
     public synchronized boolean isVerifiedPremium() {
         return verified;
+    }
+
+    /**
+     * Sets whether the player has a premium (paid account) account and valid session
+     *
+     * @param verified whether the player has valid session
+     */
+    public synchronized void setVerifiedPremium(boolean verified) {
+        this.verified = verified;
     }
 }

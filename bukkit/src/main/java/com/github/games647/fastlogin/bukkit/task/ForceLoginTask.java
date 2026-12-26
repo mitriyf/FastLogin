@@ -28,7 +28,6 @@ package com.github.games647.fastlogin.bukkit.task;
 import com.github.games647.fastlogin.bukkit.BukkitLoginSession;
 import com.github.games647.fastlogin.bukkit.FastLoginBukkit;
 import com.github.games647.fastlogin.bukkit.event.BukkitFastLoginAutoLoginEvent;
-import com.github.games647.fastlogin.bukkit.event.BukkitFastLoginEvent;
 import com.github.games647.fastlogin.core.PremiumStatus;
 import com.github.games647.fastlogin.core.message.SuccessMessage;
 import com.github.games647.fastlogin.core.shared.FastLoginCore;
@@ -36,7 +35,6 @@ import com.github.games647.fastlogin.core.shared.ForceLoginManagement;
 import com.github.games647.fastlogin.core.shared.LoginSession;
 import com.github.games647.fastlogin.core.shared.event.FastLoginAutoLoginEvent;
 import com.github.games647.fastlogin.core.storage.StoredProfile;
-import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.FixedMetadataValue;
@@ -63,14 +61,7 @@ public class ForceLoginTask extends ForceLoginManagement<Player, CommandSender, 
         }
 
         super.run();
-
-        PremiumStatus status = PremiumStatus.CRACKED;
-        if (isOnlineMode()) {
-            status = PremiumStatus.PREMIUM;
-        }
-
-        plugin.getPremiumPlayers().put(player.getUniqueId(), status);
-        callBukkitFastLoginEvent(player.getName(), status);
+        plugin.getPremiumPlayers().put(player.getUniqueId(), isOnlineMode() ? PremiumStatus.PREMIUM : PremiumStatus.CRACKED);
     }
 
     @Override
@@ -78,11 +69,6 @@ public class ForceLoginTask extends ForceLoginManagement<Player, CommandSender, 
         BukkitFastLoginAutoLoginEvent event = new BukkitFastLoginAutoLoginEvent(session, profile);
         core.getPlugin().getServer().getPluginManager().callEvent(event);
         return event;
-    }
-
-    private void callBukkitFastLoginEvent(String username, PremiumStatus status) {
-        BukkitFastLoginEvent event = new BukkitFastLoginEvent(username, status);
-        core.getPlugin().getServer().getPluginManager().callEvent(event);
     }
 
     @Override
@@ -101,7 +87,7 @@ public class ForceLoginTask extends ForceLoginManagement<Player, CommandSender, 
     public boolean isOnline(Player player) {
         try {
             //the player-list isn't thread-safe
-            return Bukkit.getScheduler().callSyncMethod(core.getPlugin(), player::isOnline).get();
+            return core.getPlugin().getFastLoginScheduler().callSyncMethod(player, player::isOnline).get();
         } catch (InterruptedException | ExecutionException ex) {
             core.getPlugin().getLog().error("Failed to perform thread-safe online check for {}", player, ex);
             return false;

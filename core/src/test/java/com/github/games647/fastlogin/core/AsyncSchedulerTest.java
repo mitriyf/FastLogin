@@ -40,6 +40,18 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 class AsyncSchedulerTest {
 
+    private static void setVirtual(AtomicBoolean virtual) {
+        boolean isVirtual;
+        try {
+            isVirtual = (boolean) Thread.class.getDeclaredMethod("isVirtual").invoke(Thread.currentThread());
+            if (isVirtual) {
+                virtual.set(true);
+            }
+        } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException ex) {
+            ex.printStackTrace();
+        }
+    }
+
     @Test
     @DisabledForJreRange(min = JRE.JAVA_21)
     void legacyScheduler() {
@@ -62,17 +74,5 @@ class AsyncSchedulerTest {
         scheduler.runAsync(() -> setVirtual(virtual)).join();
 
         Assertions.assertTrue(virtual.get());
-    }
-
-    private static void setVirtual(AtomicBoolean virtual) {
-        boolean isVirtual;
-        try {
-            isVirtual = (boolean) Thread.class.getDeclaredMethod("isVirtual").invoke(Thread.currentThread());
-            if (isVirtual) {
-                virtual.set(true);
-            }
-        } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException ex) {
-            ex.printStackTrace();
-        }
     }
 }

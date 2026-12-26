@@ -36,9 +36,8 @@ import java.util.concurrent.locks.ReentrantLock;
 
 public class StoredProfile extends Profile {
 
-    private long rowId;
     private final ReentrantLock saveLock = new ReentrantLock();
-
+    private long rowId;
     private boolean premium;
     private FloodgateState floodgate;
     private String lastIp;
@@ -89,12 +88,12 @@ public class StoredProfile extends Profile {
         return id;
     }
 
-    public synchronized Optional<UUID> getOptId() {
-        return Optional.ofNullable(id);
-    }
-
     public synchronized void setId(UUID uniqueId) {
         this.id = uniqueId;
+    }
+
+    public synchronized Optional<UUID> getOptId() {
+        return Optional.ofNullable(id);
     }
 
     /**
@@ -105,6 +104,15 @@ public class StoredProfile extends Profile {
     @Deprecated
     public synchronized boolean isPremium() {
         return premium;
+    }
+
+    /**
+     * @param premium whether online mode is preferred
+     * @deprecated {@link #setOnlinemodePreferred(boolean)} is recommended, because of the better method name
+     */
+    @Deprecated
+    public synchronized void setPremium(boolean premium) {
+        this.premium = premium;
     }
 
     /**
@@ -121,15 +129,6 @@ public class StoredProfile extends Profile {
         return premium;
     }
 
-    /**
-     * @param premium whether online mode is preferred
-     * @deprecated {@link #setOnlinemodePreferred(boolean)} is recommended, because of the better method name
-     */
-    @Deprecated
-    public synchronized void setPremium(boolean premium) {
-        this.premium = premium;
-    }
-
     public synchronized void setOnlinemodePreferred(boolean premium) {
         this.premium = premium;
     }
@@ -138,12 +137,12 @@ public class StoredProfile extends Profile {
         return floodgate;
     }
 
-    public synchronized boolean isFloodgateMigrated() {
-        return floodgate != FloodgateState.NOT_MIGRATED;
-    }
-
     public synchronized void setFloodgate(FloodgateState floodgate) {
         this.floodgate = floodgate;
+    }
+
+    public synchronized boolean isFloodgateMigrated() {
+        return floodgate != FloodgateState.NOT_MIGRATED;
     }
 
     public synchronized String getLastIp() {

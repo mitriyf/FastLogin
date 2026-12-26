@@ -93,7 +93,7 @@ public class ForceLoginTask
     public FastLoginAutoLoginEvent callFastLoginAutoLoginEvent(LoginSession session, StoredProfile profile) {
         VelocityFastLoginAutoLoginEvent event = new VelocityFastLoginAutoLoginEvent(session, profile);
         try {
-             return core.getPlugin().getProxy().getEventManager().fire(event).get();
+            return core.getPlugin().getProxy().getEventManager().fire(event).get();
         } catch (InterruptedException interruptedEx) {
             Thread.currentThread().interrupt(); // Set the interrupt flag again
             return event;

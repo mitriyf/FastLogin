@@ -27,10 +27,11 @@ package com.github.games647.fastlogin.bukkit.listener;
 
 import com.github.games647.fastlogin.bukkit.BukkitLoginSession;
 import com.github.games647.fastlogin.bukkit.FastLoginBukkit;
+import com.github.games647.fastlogin.bukkit.event.BukkitFastLoginEvent;
 import com.github.games647.fastlogin.bukkit.task.FloodgateAuthTask;
 import com.github.games647.fastlogin.bukkit.task.ForceLoginTask;
+import com.github.games647.fastlogin.core.PremiumStatus;
 import com.github.games647.fastlogin.core.hooks.bedrock.FloodgateService;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -58,17 +59,42 @@ public class ConnectionListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     public void onPlayerLogin(PlayerLoginEvent loginEvent) {
-        removeBlockedStatus(loginEvent.getPlayer());
+        Player player = loginEvent.getPlayer();
+        removeBlockedStatus(player);
         if (loginEvent.getResult() == Result.ALLOWED && !plugin.isServerFullyStarted()) {
             loginEvent.disallow(Result.KICK_OTHER, plugin.getCore().getMessage("not-started"));
+            return;
         }
+        BukkitFastLoginEvent event = getBukkitFastLoginEvent(player);
+        plugin.getServer().getPluginManager().callEvent(event);
+        if (event.isCancelled()) {
+            loginEvent.disallow(event.getResult(), event.getKickReason());
+        }
+    }
+
+    private BukkitFastLoginEvent getBukkitFastLoginEvent(Player player) {
+        String name = player.getName();
+        BukkitLoginSession session = null;
+        for (BukkitLoginSession bukkitLoginSession : plugin.getLoginSessions().values()) {
+            if (bukkitLoginSession.getUsername().equals(name)) {
+                session = bukkitLoginSession;
+                break;
+            }
+        }
+        PremiumStatus status;
+        if (session != null && session.isVerifiedPremium()) {
+            status = PremiumStatus.PREMIUM;
+        } else {
+            status = PremiumStatus.CRACKED;
+        }
+        return new BukkitFastLoginEvent(name, status);
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onPlayerJoin(PlayerJoinEvent joinEvent) {
         Player player = joinEvent.getPlayer();
 
-        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+        plugin.getFastLoginScheduler().runTaskLater(player, () -> {
             delayForceLogin(player);
             // delay the login process to let auth plugins initialize the player
             // Magic number however as there is no direct event from those plugins
@@ -89,7 +115,7 @@ public class ConnectionListener implements Listener {
                 FloodgatePlayer floodgatePlayer = floodgateService.getBedrockPlayer(player.getUniqueId());
                 if (floodgatePlayer != null) {
                     Runnable floodgateAuthTask = new FloodgateAuthTask(plugin.getCore(), player, floodgatePlayer);
-                    Bukkit.getScheduler().runTaskAsynchronously(plugin, floodgateAuthTask);
+                    plugin.getFastLoginScheduler().runTaskAsync(floodgateAuthTask);
                     plugin.getBungeeManager().markJoinEventFired(player);
                     return;
                 }
@@ -97,11 +123,10 @@ public class ConnectionListener implements Listener {
 
             String sessionId = plugin.getSessionId(player.spigot().getRawAddress());
             plugin.getLog().info("No on-going login session for player: {} with ID {}. ", player, sessionId);
-            plugin.getLog().info("Setups using Minecraft proxies will start delayed "
-                + "when the command from the proxy is received");
+            plugin.getLog().info("Setups using Minecraft proxies will start delayed " + "when the command from the proxy is received");
         } else {
             Runnable forceLoginTask = new ForceLoginTask(plugin.getCore(), player, session);
-            Bukkit.getScheduler().runTaskAsynchronously(plugin, forceLoginTask);
+            plugin.getFastLoginScheduler().runTaskAsync(forceLoginTask);
         }
 
         plugin.getBungeeManager().markJoinEventFired(player);

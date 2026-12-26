@@ -27,8 +27,11 @@ package com.github.games647.fastlogin.bukkit;
 
 import com.comphenix.protocol.ProtocolLibrary;
 import com.github.games647.fastlogin.bukkit.command.CrackedCommand;
-import com.github.games647.fastlogin.bukkit.command.PremiumCommand;
 import com.github.games647.fastlogin.bukkit.command.DeleteCommand;
+import com.github.games647.fastlogin.bukkit.command.PremiumCommand;
+import com.github.games647.fastlogin.bukkit.compat.abstraction.FastLoginScheduler;
+import com.github.games647.fastlogin.bukkit.compat.impl.bukkit.FastLoginBukkitScheduler;
+import com.github.games647.fastlogin.bukkit.compat.impl.folia.FastLoginFoliaScheduler;
 import com.github.games647.fastlogin.bukkit.listener.ConnectionListener;
 import com.github.games647.fastlogin.bukkit.listener.PaperCacheListener;
 import com.github.games647.fastlogin.bukkit.listener.protocollib.ProtocolLibListener;
@@ -74,10 +77,10 @@ public class FastLoginBukkit extends JavaPlugin implements PlatformPlugin<Comman
 
     private final Map<UUID, PremiumStatus> premiumPlayers = new ConcurrentHashMap<>();
     private final Logger logger;
-
+    private final BukkitScheduler scheduler;
     private boolean serverStarted;
     private BungeeManager bungeeManager;
-    private final BukkitScheduler scheduler;
+    private FastLoginScheduler fastLoginScheduler;
     private FastLoginCore<Player, CommandSender, FastLoginBukkit> core;
     private FloodgateService floodgateService;
     private GeyserService geyserService;
@@ -85,8 +88,9 @@ public class FastLoginBukkit extends JavaPlugin implements PlatformPlugin<Comman
     private PremiumPlaceholder premiumPlaceholder;
 
     public FastLoginBukkit() {
+        setupScheduler();
         this.logger = CommonUtil.initializeLoggerService(getLogger());
-        this.scheduler = new BukkitScheduler(this, logger);
+        this.scheduler = new BukkitScheduler(fastLoginScheduler, logger);
     }
 
     @Override
@@ -135,7 +139,7 @@ public class FastLoginBukkit extends JavaPlugin implements PlatformPlugin<Comman
         }
 
         //delay dependency setup because we load the plugin very early where plugins are initialized yet
-        getServer().getScheduler().runTaskLater(this, new DelayedAuthHook(this), 5L);
+        fastLoginScheduler.runTaskLater(null, new DelayedAuthHook(this), 5L);
 
         pluginManager.registerEvents(new ConnectionListener(this), this);
 
@@ -149,6 +153,15 @@ public class FastLoginBukkit extends JavaPlugin implements PlatformPlugin<Comman
         if (pluginManager.isPluginEnabled("PlaceholderAPI")) {
             premiumPlaceholder = new PremiumPlaceholder(this);
             premiumPlaceholder.register();
+        }
+    }
+
+    private void setupScheduler() {
+        try {
+            Class.forName("io.papermc.paper.threadedregions.scheduler.EntityScheduler");
+            fastLoginScheduler = new FastLoginFoliaScheduler(this);
+        } catch (Exception e) {
+            fastLoginScheduler = new FastLoginBukkitScheduler(this);
         }
     }
 
@@ -255,7 +268,7 @@ public class FastLoginBukkit extends JavaPlugin implements PlatformPlugin<Comman
      *     case UNKNOWN:
      *         // no record about this player
      * }
-     * }
+     *}
      *
      * @param onlinePlayer player that is currently online player (play state)
      * @return the online status or unknown if an error happened, the player isn't online or BungeeCord doesn't send
@@ -321,6 +334,10 @@ public class FastLoginBukkit extends JavaPlugin implements PlatformPlugin<Comman
 
     public GeyserService getGeyserService() {
         return geyserService;
+    }
+
+    public FastLoginScheduler getFastLoginScheduler() {
+        return fastLoginScheduler;
     }
 
     @Override

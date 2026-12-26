@@ -98,7 +98,7 @@ public class PluginMessageListener {
             if (changeMessage.shouldEnable()) {
                 Boolean premiumWarning = plugin.getCore().getConfig().get("premium-warning", true);
                 if (playerName.equals(sender.getUsername()) && premiumWarning
-                    && !core.getPendingConfirms().contains(sender.getUniqueId())) {
+                        && !core.getPendingConfirms().contains(sender.getUniqueId())) {
                     String message = core.getMessage("premium-warning");
                     sender.sendMessage(LegacyComponentSerializer.legacyAmpersand().deserialize(message));
                     core.getPendingConfirms().add(sender.getUniqueId());

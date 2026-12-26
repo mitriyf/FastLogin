@@ -76,13 +76,13 @@ public class AsyncToggleMessage implements Runnable {
         playerProfile.setId(null);
         core.getStorage().save(playerProfile);
         PremiumToggleReason reason = (!isPlayerSender || !senderName.equalsIgnoreCase(playerProfile.getName()))
-            ? PremiumToggleReason.COMMAND_OTHER : PremiumToggleReason.COMMAND_SELF;
+                ? PremiumToggleReason.COMMAND_OTHER : PremiumToggleReason.COMMAND_SELF;
         core.getPlugin().getProxy().getEventManager().fire(
-            new VelocityFastLoginPremiumToggleEvent(playerProfile, reason));
+                new VelocityFastLoginPremiumToggleEvent(playerProfile, reason));
 
         if (isPlayerSender && core.getConfig().getBoolean("kick-toggle", true)) {
             TextComponent msg = LegacyComponentSerializer.legacyAmpersand()
-                .deserialize(core.getMessage("remove-premium"));
+                    .deserialize(core.getMessage("remove-premium"));
             sender.disconnect(msg);
         } else {
             sendMessage("remove-premium");
@@ -99,9 +99,9 @@ public class AsyncToggleMessage implements Runnable {
         playerProfile.setOnlinemodePreferred(true);
         core.getStorage().save(playerProfile);
         PremiumToggleReason reason = (!isPlayerSender || !senderName.equalsIgnoreCase(playerProfile.getName()))
-            ? PremiumToggleReason.COMMAND_OTHER : PremiumToggleReason.COMMAND_SELF;
+                ? PremiumToggleReason.COMMAND_OTHER : PremiumToggleReason.COMMAND_SELF;
         core.getPlugin().getProxy().getEventManager().fire(
-            new VelocityFastLoginPremiumToggleEvent(playerProfile, reason));
+                new VelocityFastLoginPremiumToggleEvent(playerProfile, reason));
         sendMessage("add-premium");
     }
 

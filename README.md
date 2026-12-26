@@ -5,17 +5,6 @@
 Checks if a Minecraft player has a paid account (premium). If so, they can skip offline authentication (auth plugins).
 So they don't need to enter passwords. This is also called auto login (auto-login).
 
-
-# Warning!
-- ProtocolLib if you are using Java 11 you only need to download version 5.3.0!!!
-"Note: This will be the final release supporting Java 8. ProtocoLib 5.4.0 will require Java 17."
-Download:
-https://github.com/dmulloy2/ProtocolLib/releases/tag/5.3.0
-
-- Update JPirates to 1.1 on GitHub if you are using it.
-- The plugin supports all java versions starting from java 11. And all versions from 1.8+.
-- You can find all the ready-made configurations in the JPirates plugin: https://github.com/mitriyf/JPirates/releases
-
 ## Features
 
 * Detect paid accounts from others
@@ -76,14 +65,15 @@ Possible values: `Premium`, `Cracked`, `Unknown`
 ## Requirements
 
 * Java: 21+ recommended for improved multi-threading code by FastLogin
-  * Spigot: 8+
-  * BungeeCord and Velocity: 17+
+    * Spigot: 8+
+    * BungeeCord and Velocity: 17+
 * Server software in offlinemode:
-  * Spigot (or a fork e.g. Paper) 1.8.8+
-    * Protocol plugin:
-      * [ProtocolLib 5.3+ with development build above 720](https://www.spigotmc.org/resources/protocollib.1997/) or
-      * [ProtocolSupport](https://www.spigotmc.org/resources/protocolsupport.7201/)
-  * Latest BungeeCord (or a fork e.g. Waterfall) or Velocity proxy
+    * Spigot (or a fork e.g. Paper) 1.8.8+
+        * Protocol plugin:
+            * [ProtocolLib 5.3+ with development build above 720](https://www.spigotmc.org/resources/protocollib.1997/)
+              or
+            * [ProtocolSupport](https://www.spigotmc.org/resources/protocolsupport.7201/)
+    * Latest BungeeCord (or a fork e.g. Waterfall) or Velocity proxy
 * An auth plugin.
 
 ### Supported auth plugins
@@ -125,7 +115,7 @@ This plugin performs network requests to:
 Install the plugin on both platforms, that is proxy (BungeeCord or Velocity) and backend server (Spigot).
 
 1. Activate proxy support in the server configuration
-   * This is often found in `spigot.yml` or `paper.yml`
+    * This is often found in `spigot.yml` or `paper.yml`
 2. Restart the backend server
 3. Now there is `allowed-proxies.txt` file in the FastLogin folder of the restarted server
     * BungeeCord: Put your `stats`-id from the BungeeCord config into this file
@@ -137,8 +127,8 @@ Install the plugin on both platforms, that is proxy (BungeeCord or Velocity) and
     * Velocity: `mariadb` for MySQL/MariaDB
     * Note the embedded file storage SQLite is not available
     * MySQL/MariaDB requires an external database server running. Check your server provider if there is one available
-   or install one.
+      or install one.
 6. Set proxy and Spigot in offline mode by setting the value `onlinemode` in your `config.yml` to false
 7. You should *always* configure the firewall for your Spigot server so that it's only accessible through your proxy
-   * This is also the case without this plugin
-   * https://www.spigotmc.org/wiki/bungeecord-installation/#post-installation
+    * This is also the case without this plugin
+    * https://www.spigotmc.org/wiki/bungeecord-installation/#post-installation

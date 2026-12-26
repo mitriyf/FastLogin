@@ -35,17 +35,16 @@ import java.nio.charset.StandardCharsets;
 
 public class SignatureTestData {
 
+    @JsonAdapter(Base64Adapter.class)
+    private byte[] nonce;
+    private SignatureData signature;
+
     public static SignatureTestData fromResource(String resourceName) throws IOException {
         URL keyUrl = Resources.getResource(resourceName);
         String encodedSignature = Resources.toString(keyUrl, StandardCharsets.US_ASCII);
 
         return new Gson().fromJson(encodedSignature, SignatureTestData.class);
     }
-
-    @JsonAdapter(Base64Adapter.class)
-    private byte[] nonce;
-
-    private SignatureData signature;
 
     public byte[] getNonce() {
         return nonce;

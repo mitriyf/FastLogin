@@ -31,12 +31,7 @@ import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import org.slf4j.Logger;
 
-import java.sql.Connection;
-import java.sql.DatabaseMetaData;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.time.Instant;
 import java.util.Optional;
 import java.util.UUID;
@@ -148,7 +143,7 @@ public abstract class SQLStorage implements AuthStorage {
     @Override
     public int deleteProfile(String name) {
         try (Connection con = dataSource.getConnection();
-            PreparedStatement deleteStmt = con.prepareStatement(DELETE_BY_NAME)) {
+             PreparedStatement deleteStmt = con.prepareStatement(DELETE_BY_NAME)) {
             deleteStmt.setString(1, name);
 
             int rowsDeleted = deleteStmt.executeUpdate();

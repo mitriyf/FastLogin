@@ -117,6 +117,10 @@ public class MySQLStorage extends SQLStorage {
 
         private final String jdbcPrefix;
 
+        MySQLVariant(String jdbcPrefix) {
+            this.jdbcPrefix = jdbcPrefix;
+        }
+
         public static MySQLVariant fromDriver(String driver) {
             String normalizedDriver = driver.toLowerCase(Locale.ENGLISH);
             if (normalizedDriver.contains("mysql")) {
@@ -126,10 +130,6 @@ public class MySQLStorage extends SQLStorage {
             }
 
             return null;
-        }
-
-        MySQLVariant(String jdbcPrefix) {
-            this.jdbcPrefix = jdbcPrefix;
         }
 
         public String getJdbcPrefix() {
